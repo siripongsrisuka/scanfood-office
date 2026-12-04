@@ -413,6 +413,7 @@ export const searchMultiFunction = (arr, search, properties = ['name']) => {
   const premium = new Set([ '29', '31', '33'])
   const member = new Set([ '35',  '37','39'])
   const crm = new Set(['40', '41', '42'])
+  const payroll = new Set(['43', '44', '45'])
 
 // 🔥 สร้าง reverse map แค่ครั้งเดียว (สำคัญมาก)
 const reverseMap = new Map();
@@ -424,6 +425,7 @@ const reverseMap = new Map();
   ['premium', premium],
   ['member', member],
   ['crm', crm],
+  ['payroll', payroll],
 ].forEach(([type, set]) => {
   for (const value of set) {
     reverseMap.set(value, type);
@@ -654,6 +656,8 @@ export function findDay(packageId){
   //    ก๊อปคู่แฝด = scanfood_server/functions/helpers/functions.js `exports.findDay`
   //    ตรึงให้ตรงกันด้วย scanfood-center/gate/__tests__/package-permission-map-parity.test.js
   const crm = new Set(['40', '41', '42'])
+  // HR Payroll รายปี (2026-12-04) — คู่แฝดฝั่ง server เพิ่มพร้อมกัน
+  const payroll = new Set(['43', '44', '45'])
 
   if(months.has(packageId)){
     day = 31
@@ -673,6 +677,8 @@ export function findDay(packageId){
     packageType = 'member';
   } else if(crm.has(packageId)){
     packageType = 'crm';
+  } else if(payroll.has(packageId)){
+    packageType = 'payroll';
   }
 
 
